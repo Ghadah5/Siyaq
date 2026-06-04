@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سياق · Siyaq — Adaptive Authentication</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0b1426; --navy-mid: #112040; --blue: #1a4a8a;
+    --blue-light: #2563c7; --accent: #3b9eff; --teal: #0e8a7a;
+    --teal-light: #13b8a4; --text: #e8edf5; --text-muted: #8a9ab5;
+    --border: rgba(59,158,255,0.15); --card-bg: rgba(17,32,64,0.7);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Sora', sans-serif; background: var(--navy); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  body.ar { font-family: 'Tajawal', sans-serif; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(59,158,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59,158,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px; pointer-events: none; z-index: 0;
+  }
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb-1 { width: 500px; height: 500px; top: -150px; left: -100px; background: rgba(26,74,138,0.35); }
+  .orb-2 { width: 400px; height: 400px; bottom: 0; right: -100px; background: rgba(14,138,122,0.25); }
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 36px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .uqu-logo img { height: 52px; opacity: 0.92; filter: brightness(1.1); }
+  .dept-tag { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); border: 1px solid var(--border); padding: 6px 14px; border-radius: 100px; backdrop-filter: blur(8px); }
+  /* lang toggle */
+  .lang-btn {
+    font-size: 13px; font-weight: 600; padding: 7px 18px;
+    border-radius: 100px; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--accent);
+    cursor: pointer; backdrop-filter: blur(8px);
+    transition: all 0.2s ease; letter-spacing: 0.06em;
+  }
+  .lang-btn:hover { background: rgba(59,158,255,0.12); border-color: var(--accent); }
+  /* hero */
+  .hero { padding: 64px 0 48px; text-align: center; }
+  .project-logo { width: 110px; height: 110px; margin: 0 auto 28px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 28px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(12px); box-shadow: 0 0 40px rgba(59,158,255,0.12); overflow: hidden; }
+  .project-name-ar { font-family: 'Tajawal', sans-serif; font-size: 52px; font-weight: 700; background: linear-gradient(135deg, #e8edf5 30%, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 6px; }
+  .project-name-en { font-size: 16px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .tagline { font-size: 15px; color: var(--text-muted); max-width: 500px; margin: 0 auto 36px; line-height: 1.8; }
+  .btn-demo { display: inline-flex; align-items: center; gap: 12px; background: var(--blue-light); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 16px 36px; border-radius: 100px; border: 1px solid rgba(59,158,255,0.4); transition: all 0.25s ease; box-shadow: 0 0 32px rgba(37,99,199,0.4); cursor: pointer; }
+  .btn-demo:hover { background: var(--accent); box-shadow: 0 0 48px rgba(59,158,255,0.6); transform: translateY(-2px); }
+  .play-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .play-icon svg { width: 12px; height: 12px; fill: white; margin-left: 2px; }
+  .btn-note { display: block; font-size: 12px; color: var(--text-muted); margin-top: 12px; font-weight: 300; }
+  .divider { height: 1px; background: var(--border); margin: 8px 0 40px; }
+  .section-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 48px; }
+  .feature-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; backdrop-filter: blur(12px); transition: border-color 0.2s; }
+  .feature-card:hover { border-color: rgba(59,158,255,0.35); }
+  .feature-icon { font-size: 22px; margin-bottom: 10px; }
+  .feature-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+  .feature-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .risk-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap; }
+  .risk-badge { font-size: 12px; font-weight: 600; padding: 7px 18px; border-radius: 100px; }
+  .risk-low  { background: rgba(14,138,122,0.18); color: #4df0dc; border: 1px solid rgba(19,184,164,0.3); }
+  .risk-med  { background: rgba(200,168,75,0.15); color: #f0c84d; border: 1px solid rgba(200,168,75,0.3); }
+  .risk-high { background: rgba(200,50,50,0.15); color: #f08080; border: 1px solid rgba(200,80,80,0.3); }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 48px; }
+  .member-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; backdrop-filter: blur(8px); }
+  .member-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; margin: 0 auto 10px; color: #fff; }
+  .member-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .supervisor-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 48px; font-size: 13px; color: var(--text-muted); }
+  .supervisor-row strong { color: var(--text); font-weight: 600; }
+  .sup-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  footer { border-top: 1px solid var(--border); padding: 24px 0 40px; text-align: center; }
+  .footer-text { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+  .footer-text span { color: var(--accent); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { animation: fadeUp 0.7s ease both; }
+  .features { animation: fadeUp 0.7s 0.15s ease both; }
+  .team-grid { animation: fadeUp 0.7s 0.25s ease both; }
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="wrap">
+
+  <header>
+    <div class="uqu-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/ar/5/5e/UQU_Logo.png"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+           alt="Umm Al-Qura University">
+      <div style="display:none; font-size:11px; color:var(--text-muted); line-height:1.4; letter-spacing:0.05em;">UMM AL-QURA<br>UNIVERSITY</div>
+    </div>
+    <div class="header-right">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+      <div class="dept-tag" id="deptTag">Cybersecurity · SEC 3107</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="project-logo">
+      <svg viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg" width="80">
+        <circle cx="45" cy="30" r="18" fill="none" stroke="#3b9eff" stroke-width="2.5"/>
+        <rect x="38" y="28" width="14" height="13" rx="2" fill="#3b9eff"/>
+        <path d="M41 28 Q41 21 49 21 Q53 21 53 26" fill="none" stroke="#3b9eff" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="43.5" y="31.5" width="3" height="5" rx="1.5" fill="white"/>
+      </svg>
+    </div>
+    <div class="project-name-ar">سياق</div>
+    <div class="project-name-en">Siyaq</div>
+    <p class="tagline" id="tagline">
+      A context-aware, risk-based adaptive authentication framework designed to protect e-Government web applications.
+    </p>
+    <a class="btn-demo" id="demoBtn" href="#" onclick="alert(window._lang==='ar' ? 'سيتم إضافة رابط الفيديو قريباً!' : 'Demo video coming soon!'); return false;">
+      <div class="play-icon">
+        <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+      </div>
+      <span id="btnText">Watch Demo Video</span>
+    </a>
+    <span class="btn-note" id="btnNote">Demo video coming soon — link will be updated</span>
+  </section>
+
+  <div style="text-align:center; margin-bottom:16px;">
+    <div class="section-label" id="riskLabel">Risk Classification</div>
+  </div>
+  <div class="risk-row">
+    <span class="risk-badge risk-low" id="r1">🟢 Low Risk — Standard Login</span>
+    <span class="risk-badge risk-med" id="r2">🟡 Medium Risk — Extra Verification</span>
+    <span class="risk-badge risk-high" id="r3">🔴 High Risk — Access Blocked</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label" id="featLabel">Key Features</div>
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title" id="f1t">ML Risk Engine</div>
+      <div class="feature-desc" id="f1d">XGBoost model classifies each login attempt in real time.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📍</div>
+      <div class="feature-title" id="f2t">Context Collection</div>
+      <div class="feature-desc" id="f2d">Analyzes IP region, browser, OS, time of login, and failed attempts.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <div class="feature-title" id="f3t">Adaptive MFA</div>
+      <div class="feature-desc" id="f3d">Dynamically triggers multi-factor authentication only when risk is elevated.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title" id="f4t">Secure by Design</div>
+      <div class="feature-desc" id="f4d">Encryption, access control, and full audit logging throughout.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label" id="teamLabel">Our Team</div>
+  <div class="team-grid">
+    <div class="member-card"><div class="member-avatar">GH</div><div class="member-name" id="m1">Ghadah Al-Harthi</div></div>
+    <div class="member-card"><div class="member-avatar">RT</div><div class="member-name" id="m2">Reemas Theban</div></div>
+    <div class="member-card"><div class="member-avatar">AH</div><div class="member-name" id="m3">Atheer Al-Harthi</div></div>
+    <div class="member-card"><div class="member-avatar">SS</div><div class="member-name" id="m4">Sarah Al-Sulami</div></div>
+  </div>
+
+  <div class="supervisor-row">
+    <div class="sup-dot"></div>
+    <span id="supText">Supervised by <strong>Dr. Hanan Al-Hazmi</strong></span>
+    <div class="sup-dot"></div>
+  </div>
+
+  <footer>
+    <div class="footer-text" id="footerText">
+      College of Computing · Cybersecurity Department<br>
+      <span>Umm Al-Qura University</span> · Project ID: SEC-471-P1-F-08 · 2026<br>
+      <a href="mailto:adaptive1authentication@gmail.com" style="color: var(--accent); text-decoration: none;">adaptive1authentication@gmail.com</a>
+    </div>
+  </footer>
+
+</div>
+<script>
+window._lang = 'en';
+
+const t = {
+  en: {
+    dept: 'Cybersecurity · SEC 3107',
+    tagline: 'A context-aware, risk-based adaptive authentication framework designed to protect e-Government web applications.',
+    btnText: 'Watch Demo Video',
+    btnNote: 'Demo video coming soon — link will be updated',
+    riskLabel: 'Risk Classification',
+    r1: '🟢 Low Risk — Standard Login',
+    r2: '🟡 Medium Risk — Extra Verification',
+    r3: '🔴 High Risk — Access Blocked',
+    featLabel: 'Key Features',
+    f1t: 'ML Risk Engine', f1d: 'XGBoost model classifies each login attempt in real time.',
+    f2t: 'Context Collection', f2d: 'Analyzes IP region, browser, OS, time of login, and failed attempts.',
+    f3t: 'Adaptive MFA', f3d: 'Dynamically triggers multi-factor authentication only when risk is elevated.',
+    f4t: 'Secure by Design', f4d: 'Encryption, access control, and full audit logging throughout.',
+    teamLabel: 'Our Team',
+    m1: 'Ghadah Al-Harthi', m2: 'Reemas Theban', m3: 'Atheer Al-Harthi', m4: 'Sarah Al-Sulami',
+    supText: 'Supervised by <strong>Dr. Hanan Al-Hazmi</strong>',
+    footer: 'College of Computing · Cybersecurity Department<br><span>Umm Al-Qura University</span> · Project ID: SEC-471-P1-F-08 · 2026<br><a href="mailto:adaptive1authentication@gmail.com" style="color:var(--accent);text-decoration:none;">adaptive1authentication@gmail.com</a>',
+    langBtn: 'العربية',
+  },
+  ar: {
+    dept: 'الأمن السيبراني · SEC 3107',
+    tagline: 'إطار مصادقة تكيفي قائم على السياق وتقييم المخاطر، مصمم لحماية بوابات الخدمات الحكومية الإلكترونية.',
+    btnText: 'شاهد الفيديو التعريفي',
+    btnNote: 'الفيديو قريباً — سيتم تحديث الرابط',
+    riskLabel: 'تصنيف مستوى الخطر',
+    r1: '🟢 خطر منخفض — دخول مباشر',
+    r2: '🟡 خطر متوسط — تحقق إضافي',
+    r3: '🔴 خطر مرتفع — تم حظر الوصول',
+    featLabel: 'المميزات الرئيسية',
+    f1t: 'محرك تقييم المخاطر', f1d: 'نموذج XGBoost يصنّف كل محاولة دخول في الوقت الفعلي.',
+    f2t: 'جمع السياق', f2d: 'يحلل موقع IP، المتصفح، نظام التشغيل، وقت الدخول، ومحاولات الفشل.',
+    f3t: 'المصادقة المتعددة التكيفية', f3d: 'تُفعَّل المصادقة متعددة العوامل تلقائياً عند ارتفاع مستوى الخطر فقط.',
+    f4t: 'تصميم آمن', f4d: 'تشفير كامل، تحكم بالوصول، وسجلات تدقيق شاملة.',
+    teamLabel: 'فريق العمل',
+    m1: 'غادة الحارثي', m2: 'ريماس ذيبان', m3: 'أثير الحارثي', m4: 'سارة السلمي',
+    supText: 'إشراف <strong>د. حنان الحازمي</strong>',
+    footer: 'كلية الحاسبات · قسم الأمن السيبراني<br><span>جامعة أم القرى</span> · رقم المشروع: SEC-471-P1-F-08 ·<br><a href="mailto:adaptive1authentication@gmail.com" style="color:var(--accent);text-decoration:none;">adaptive1authentication@gmail.com</a>',
+    langBtn: 'English',
+  }
+};
+
+function toggleLang() {
+  window._lang = window._lang === 'en' ? 'ar' : 'en';
+  applyLang(window._lang);
+}
+
+function applyLang(lang) {
+  const d = t[lang];
+  const html = document.documentElement;
+  const body = document.body;
+
+  if (lang === 'ar') {
+    html.setAttribute('lang', 'ar');
+    html.setAttribute('dir', 'rtl');
+    body.classList.add('ar');
+  } else {
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    body.classList.remove('ar');
+  }
+
+  document.getElementById('deptTag').textContent   = d.dept;
+  document.getElementById('tagline').textContent   = d.tagline;
+  document.getElementById('btnText').textContent   = d.btnText;
+  document.getElementById('btnNote').textContent   = d.btnNote;
+  document.getElementById('riskLabel').textContent = d.riskLabel;
+  document.getElementById('r1').textContent        = d.r1;
+  document.getElementById('r2').textContent        = d.r2;
+  document.getElementById('r3').textContent        = d.r3;
+  document.getElementById('featLabel').textContent = d.featLabel;
+  document.getElementById('f1t').textContent       = d.f1t;
+  document.getElementById('f1d').textContent       = d.f1d;
+  document.getElementById('f2t').textContent       = d.f2t;
+  document.getElementById('f2d').textContent       = d.f2d;
+  document.getElementById('f3t').textContent       = d.f3t;
+  document.getElementById('f3d').textContent       = d.f3d;
+  document.getElementById('f4t').textContent       = d.f4t;
+  document.getElementById('f4d').textContent       = d.f4d;
+  document.getElementById('teamLabel').textContent = d.teamLabel;
+  document.getElementById('m1').textContent = d.m1;
+  document.getElementById('m2').textContent = d.m2;
+  document.getElementById('m3').textContent = d.m3;
+  document.getElementById('m4').textContent = d.m4;
+  document.getElementById('supText').innerHTML     = d.supText;
+  document.getElementById('footerText').innerHTML  = d.footer;
+  document.getElementById('langBtn').textContent   = d.langBtn;
+}
+</script>
+</body>
+</html>
